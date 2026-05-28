@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Tahia 💖</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body,html{
+  height:100%;
+  overflow:hidden;
+  background:black;
+}
+
+/* Cinematic moving background */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: linear-gradient(-45deg,#000,#1a001f,#000,#002233);
+  background-size:400% 400%;
+  animation: gradientMove 10s ease infinite;
+  z-index:-2;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Floating particles */
+.particle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  opacity:0.5;
+  animation: float 8s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0}
+  50%{opacity:1}
+  100%{transform:translateY(-10vh);opacity:0}
+}
+
+/* Pages */
+.page{
+  display:none;
+  height:100vh;
+  width:100%;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  color:white;
+}
+
+.active{
+  display:flex;
+  flex-direction:column;
+}
+
+/* Card style */
+.card{
+  max-width:90%;
+  padding:25px;
+  border-radius:20px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  box-shadow:0 0 20px rgba(255,255,255,0.2);
+  animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.8)}
+  to{opacity:1; transform:scale(1)}
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:15px;
+}
+
+p{
+  font-size:16px;
+  line-height:1.6;
+}
+
+/* Buttons */
+button{
+  margin-top:20px;
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff4d6d,#ffb3c1);
+  color:white;
+  font-size:16px;
+}
+
+/* Heart animation */
+.heart{
+  font-size:40px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.3)}
+  100%{transform:scale(1)}
+}
+
+/* Page animations */
+.fade{animation:fadeIn 2s;}
+.slide{animation:slideIn 2s;}
+@keyframes slideIn{
+  from{transform:translateX(-100px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+.zoom{animation:zoomIn 2s;}
+@keyframes zoomIn{
+  from{transform:scale(0.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- Floating particles -->
+<script>
+for(let i=0;i<40;i++){
+  let p=document.createElement("div");
+  p.className="particle";
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(Math.random()*5+5)+"s";
+  document.body.appendChild(p);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div class="page active fade" id="p1">
+  <div class="card">
+    <h1>Happy 20th Birthday Tahia 🎉</h1>
+    <p>
+      Today is 27 May, a very special day because someone truly important was born.
+      Tahia, you are turning 20 today. I know things between us are not perfect,
+      but I still want you to feel how special you are to me.
+    </p>
+    <button onclick="next(2)">Next ➝</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page slide" id="p2">
+  <div class="card">
+    <h1>I'm Sorry 💔</h1>
+    <p>
+      I know I made mistakes and hurt you in ways I never wanted to.
+      If I could turn back time, I would fix every moment that made you sad.
+      Please believe me, my intention was never to lose you.
+      I am truly sorry from the deepest part of my heart.
+    </p>
+    <button onclick="next(3)">Next ➝</button>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page zoom" id="p3">
+  <div class="card">
+    <h1>Our Memories 📸</h1>
+    <p>
+      Every moment with you is unforgettable.
+      The laughs, the talks, the small fights, and the care we shared.
+      Even the simple messages meant everything to me.
+      I still carry all those memories in my heart like precious treasure.
+    </p>
+    <button onclick="next(4)">Next ➝</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page fade" id="p4">
+  <div class="card">
+    <h1>You Are Special 💖</h1>
+    <p>
+      Tahia, you are not just anyone to me.
+      You are someone who changed my world completely.
+      Even when you are angry like an "angry bird",
+      I still smile because I know how real your emotions are.
+      You are special in every way.
+    </p>
+    <button onclick="next(5)">Next ➝</button>
+  </div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page slide" id="p5">
+  <div class="card">
+    <h1>I Want You Forever 🕊️</h1>
+    <p>
+      I don’t want to lose you. I don’t want distance or silence between us.
+      I want to fix everything, improve myself, and make things right again.
+      If you give me one chance, I will prove that you are my priority.
+      Please don’t leave, stay with me.
+    </p>
+    <button onclick="next(6)">Next ➝</button>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page zoom" id="p6">
+  <div class="card">
+    <div class="heart">💖</div>
+    <h1>Happy Birthday Tahia</h1>
+    <p>
+      On your 20th birthday, I just want you to smile.
+      No matter what happens between us, I will always wish you happiness.
+      If love still has a place in your heart for me,
+      I will never take it for granted again. Happy Birthday.
+    </p>
+  </div>
+</div>
+
+<script>
+function next(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+</script>
+
+</body>
+</html>
